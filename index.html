@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>설치 체크리스트</title>
+
+<!-- 홈 화면 아이콘 / PWA 설정 (이 페이지는 앱스 스크립트 바깥의 일반 페이지라서
+     아래 설정이 실제 "홈 화면에 추가" 아이콘으로 정상 반영됩니다) -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="theme-color" content="#1c2230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="설치체크리스트">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style>
+  html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:#000;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;
+  }
+  .topbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    padding:0 12px;
+    box-sizing:border-box;
+    background:#1c2230;
+    z-index:10;
+  }
+  .topbar a{
+    color:#aeb4c2;
+    font-size:12px;
+    text-decoration:none;
+  }
+  iframe{
+    position:fixed;
+    top:36px; left:0; right:0; bottom:0;
+    width:100%;
+    height:calc(100% - 36px);
+    border:0;
+    background:#fff;
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <!-- 혹시 iframe 안에서 카메라 첨부 등이 안 될 경우를 대비한 새 창 열기 링크 -->
+    <a href="APPS_SCRIPT_EXEC_URL_여기에붙여넣기" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+  </div>
+
+  <iframe
+    src="APPS_SCRIPT_EXEC_URL_여기에붙여넣기"
+    title="설치 체크리스트"
+    allow="camera; microphone"
+  ></iframe>
+
+</body>
+</html>
